@@ -1,0 +1,14 @@
+# Mission 1 et 4 : client HTTP asynchrone (fork maintenu de httpx, séance 4)
+httpx2>=2.16
+python-dotenv>=1.0
+pydantic>=2.7
+# Mission 2
+scrapy>=2.11
+# Mission 3
+playwright>=1.45
+# Missions 4 et 5 : images, empreinte perceptuelle, EXIF, OCR (Tesseract à installer sur la machine)
+pillow>=10.0
+imagehash>=4.3
+pytesseract>=0.3
+# Tests
+pytest>=8.0

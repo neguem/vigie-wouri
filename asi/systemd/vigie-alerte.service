@@ -1,0 +1,8 @@
+[Unit]
+Description=Alerte : echec de la Vigie
+
+[Service]
+Type=oneshot
+User=vigie
+WorkingDirectory=/opt/vigie
+ExecStart=/opt/vigie/.venv/bin/python -m asi.alerte

@@ -1,0 +1,2 @@
+# Alternative au timer systemd (Chef) : crontab -e
+0 6 * * * cd /opt/vigie && .venv/bin/python -m vigie >> logs/cron.log 2>&1 || .venv/bin/python -m asi.alerte

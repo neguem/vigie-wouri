@@ -1,0 +1,21 @@
+# Secrets : jamais dans Git
+.env
+*.env
+!.env.example
+# Images et captures : non versionnées (exigence du sujet)
+donnees/images/
+donnees/captures/
+*.png
+*.jpg
+*.jpeg
+*.webp
+!tests/fixtures/**
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Journaux d'exécution
+logs/
+# Le site fourni n'est pas dans notre dépôt
+wouri_marketplace/

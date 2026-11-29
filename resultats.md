@@ -49,7 +49,9 @@ Résultat du script de détection (robot signalé, humains signalés) :
 - Réponses 304 : ; volume économisé :
 
 ### Exploitation (Chef)
-- Planification, rotation, sauvegarde (restauration testée le ...), alerte (testée le ...), purge :
+- Fichiers prêts (asi/INSTALLATION.md) : timers systemd vigie / sauvegarde / purge, alerte OnFailure,
+  logrotate, cron en alternative. Testés sous Windows : purge (simulation), message d'alerte, rapport.
+  À faire sous WSL : installation, restauration testée le ..., alerte testée le ...
 
 ## Partie optionnelle : modèle de vision local (Lux_ou)
 | Méthode | Prix correctement lus | Temps moyen / capture |

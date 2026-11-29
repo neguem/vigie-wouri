@@ -30,9 +30,9 @@ Chacun doit pouvoir expliquer **n'importe quelle partie** en soutenance : lisez 
 - [ ] M5 Tesseract, table `verifications(annonce, prix_saisi, prix_lu, ecart, statut)`
 - [ ] M5 suspects : prix différent ; photo presque identique (empreinte perceptuelle)
 - [ ] M5 `reference.csv` (30 annonces au moins) + taux de prix correctement lus
-- [ ] M6 une seule commande, étape en échec journalisée sans bloquer
+- [x] M6 une seule commande, étape en échec journalisée sans bloquer
 - [ ] M6 tests sans le site ; aucun doublon à la 2e exécution du jour
-- [ ] M6 rapport : nombres, annonces signalées avec capture, photos GPS, Commons + crédit, erreurs
+- [x] M6 rapport : nombres, annonces signalées avec capture, photos GPS, Commons + crédit, erreurs
 
 ### Volet IA
 - [ ] 3 prétraitements au moins, tableau des taux, le meilleur utilisé par la Vigie
@@ -47,8 +47,9 @@ Chacun doit pouvoir expliquer **n'importe quelle partie** en soutenance : lisez 
 ### Volet ASI
 - [ ] Nombre et taille des fichiers, durée de chaque étape
 - [ ] 2e exécution : nombre de 304 et volume économisé
-- [ ] Miniatures pour le rapport ; script de purge (captures > 30 jours, annonces retirées)
-- [ ] Exécution planifiée, rotation des journaux, sauvegarde quotidienne, alerte en cas d'échec
+- [ ] Miniatures pour le rapport (Dorian)
+- [x] Script de purge (captures > 30 jours, annonces retirées)
+- [x] Exécution planifiée, rotation des journaux, sauvegarde quotidienne, alerte en cas d'échec
 
 ### Partie optionnelle (vision locale)
 - [ ] JSON imposé + Pydantic, comparaison modèle / OCR (taux, temps), modèle et machine

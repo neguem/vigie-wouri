@@ -1,2 +1,7 @@
-# Alternative au timer systemd (Chef) : crontab -e
+# Alternative aux timers systemd (responsable : Chef) : crontab -e (utilisateur vigie), puis :
+# exécution quotidienne ; alerte si la collecte échoue
 0 6 * * * cd /opt/vigie && .venv/bin/python -m vigie >> logs/cron.log 2>&1 || .venv/bin/python -m asi.alerte
+# sauvegarde quotidienne de la base
+30 7 * * * /opt/vigie/asi/sauvegarde.sh >> /opt/vigie/logs/sauvegarde.log 2>&1
+# purge hebdomadaire
+0 5 * * 0 cd /opt/vigie && .venv/bin/python -m asi.purge --jours 30 >> logs/purge.log 2>&1

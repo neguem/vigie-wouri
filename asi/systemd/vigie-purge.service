@@ -1,0 +1,8 @@
+[Unit]
+Description=Purge des captures anciennes et des images d'annonces retirées
+
+[Service]
+Type=oneshot
+User=vigie
+WorkingDirectory=/opt/vigie
+ExecStart=/opt/vigie/.venv/bin/python -m asi.purge --jours 30

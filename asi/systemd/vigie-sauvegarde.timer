@@ -1,0 +1,9 @@
+[Unit]
+Description=Sauvegarde quotidienne de la base de la Vigie (après la collecte)
+
+[Timer]
+OnCalendar=*-*-* 07:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

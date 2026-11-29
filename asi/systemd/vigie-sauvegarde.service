@@ -1,0 +1,6 @@
+[Unit]
+Description=Sauvegarde quotidienne de la base de la Vigie
+
+[Service]
+Type=oneshot
+ExecStart=/opt/vigie/asi/sauvegarde.sh

@@ -188,6 +188,30 @@ class Collecteur:
             return r
         return r
 
+    # ------------------------------------------------------------------ pour un navigateur piloté (mission 3)
+    async def verifier(self, source, url):
+        """Lève AccesInterdit si le robots.txt interdit l'adresse (le robots.txt est lu au premier appel)."""
+        await self._verifier_robots(source, url)
+
+    def autorise(self, source, url):
+        """Version synchrone, une fois le robots.txt lu (pour filtrer les requêtes du navigateur)."""
+        return self.politiques[source].autorise(url)
+
+    async def patienter(self, source):
+        """Attend le créneau suivant (délai, Crawl-delay, Retry-After) avant une navigation."""
+        await self._attendre_creneau(source)
+
+    def bloquer(self, source, valeur_retry_after, essai=0):
+        """Après un 429 / 503 reçu par le navigateur : retarde toutes les requêtes suivantes."""
+        attente = lire_retry_after(valeur_retry_after, essai)
+        self.politiques[source].bloquer(attente)
+        return attente
+
+    def journaliser(self, source, url, statut, octets, duree_ms):
+        """Enregistre une requête faite par le navigateur dans la table requetes."""
+        if self.base is not None:
+            self.base.requete(source, url, statut, octets, int(duree_ms))
+
     async def get(self, source, url, headers=None, **kw):
         """kw : params=... (paramètres d'URL), comme httpx2."""
         await self._verifier_robots(source, url)

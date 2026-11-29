@@ -6,7 +6,9 @@ Chaque responsable complète sa section avec les chiffres de la dernière exécu
 - Requêtes par source, réponses 429 / 503, durée moyenne (table `requetes`) :
 
 ## Mission 2 : Scrapy (Chef)
-- Annonces collectées / rejetées, partenaires, photos (toutes tailles), jetons de contrôle :
+- Essai du 29/11/2026, mode entraînement G00 (à refaire avec le code du groupe) : 146 annonces, 0 rejet,
+  9 partenaires, 492 photos (400, 800 et 1200 px), 169 jetons ; 170 requêtes en 169 s (Crawl-delay 1 s) ;
+  seconde exécution le même jour : aucun doublon.
 
 ## Mission 3 : captures (Dorian)
 - Captures réalisées, fenêtre et facteur d'échelle, statistiques de l'espace partenaire :

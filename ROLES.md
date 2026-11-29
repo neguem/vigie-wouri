@@ -14,13 +14,13 @@ Chacun doit pouvoir expliquer **n'importe quelle partie** en soutenance : lisez 
 ## Liste de contrôle
 
 ### Tronc commun
-- [ ] M1 User-Agent Wouri `VigieWouri/1.0 (+CODE_GROUPE; courriel)` et Commons conforme (contact réel)
-- [ ] M1 robots.txt lu avant la 1re requête, adresses interdites refusées, Crawl-delay
-- [ ] M1 concurrence bornée (Commons : 3 au plus), Retry-After / 5 s minimum sur 429-503
-- [ ] M1 identifiants dans .env, table `requetes(source, url, statut, octets, duree_ms, date)`
-- [ ] M1 tests : adresse interdite jamais demandée ; 429 retarde la requête suivante
-- [ ] M2 Scrapy : pagination, fiches, pages partenaires, Pydantic + rejets, pipelines SQLite + date
-- [ ] M2 table `photos(annonce, url, largeur)` (toutes les tailles du srcset), table `controles(chemin, jeton, jour, source)`
+- [x] M1 User-Agent Wouri `VigieWouri/1.0 (+CODE_GROUPE; courriel)` et Commons conforme (contact réel)
+- [x] M1 robots.txt lu avant la 1re requête, adresses interdites refusées, Crawl-delay
+- [x] M1 concurrence bornée (Commons : 3 au plus), Retry-After / 5 s minimum sur 429-503
+- [x] M1 identifiants dans .env, table `requetes(source, url, statut, octets, duree_ms, date)`
+- [x] M1 tests : adresse interdite jamais demandée ; 429 retarde la requête suivante
+- [x] M2 Scrapy : pagination, fiches, pages partenaires, Pydantic + rejets, pipelines SQLite + date
+- [x] M2 table `photos(annonce, url, largeur)` (toutes les tailles du srcset), table `controles(chemin, jeton, jour, source)`
 - [ ] M3 fiches ouvertes comme un acheteur, défilement de la galerie, fenêtre et échelle fixes, capture du bloc
 - [ ] M3 table `captures(annonce, chemin, sha256, date, url, navigateur)`, photos complétées
 - [ ] M3 connexion espace partenaire + API interne rejouée avec un client HTTP, stats en base

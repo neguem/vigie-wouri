@@ -5,3 +5,4 @@ Une ligne par personne et par séance. Noter aussi les erreurs rencontrées et l
 | Date | Membre | Travail réalisé | Problèmes / corrections |
 |---|---|---|---|
 | 29/11/2026 | Chef | Lecture du sujet, répartition, base du dépôt : module de collecte M1 + tests, schéma SQLite, commande unique, squelettes | |
+| 29/11/2026 | Chef | M2 : projet Scrapy (spider, middleware de politesse branché sur M1, pipelines Pydantic + SQLite), tests sur pages enregistrées | Clé de créneau Scrapy = nom d'hôte sans port ; jetons des pages de pagination fusionnés (chemin sans ?page=) : corrigé |

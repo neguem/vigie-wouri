@@ -6,12 +6,15 @@ photos contenant une position GPS ; images Commons retenues avec leur mention de
 Le rapport lit uniquement la base : il n'envoie aucune requête.
 """
 import html
+import logging
 import os
 import shutil
 import time
 from pathlib import Path
 
 from .base import aujourdhui
+
+log = logging.getLogger("vigie.rapport")
 
 STYLE = """
 body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1b2a4a}
@@ -57,6 +60,8 @@ class Images:
                 source = self.creer(source, self.mini)
             except NotImplementedError:
                 pass
+            except Exception as err:   # image illisible : le rapport ne doit jamais échouer pour une miniature
+                log.warning("miniature impossible pour %s : %s", chemin, err)
         lien = Path(os.path.relpath(source, self.dossier)).as_posix()
         return f'<a href="{e(lien)}"><img class="mini" src="{e(lien)}" alt="{e(alt)}" loading="lazy"></a>'
 

@@ -1,0 +1,25 @@
+{
+  "meilleur": "combine",
+  "resultats": {
+    "aucun": [
+      31,
+      40
+    ],
+    "recadrage": [
+      33,
+      40
+    ],
+    "agrandissement": [
+      33,
+      40
+    ],
+    "binarisation": [
+      31,
+      40
+    ],
+    "combine": [
+      34,
+      40
+    ]
+  }
+}

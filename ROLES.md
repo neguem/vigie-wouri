@@ -10,6 +10,7 @@
 
 Chacun commite **son** travail **sous son nom** (la répartition des commits est notée).
 Chacun doit pouvoir expliquer **n'importe quelle partie** en soutenance : lisez le code des autres.
+Le 30/11/2026, Dorian a repris l'implémentation M4 et le volet confidentialité initialement attribués à Daryl.
 
 ## Liste de contrôle
 
@@ -24,9 +25,9 @@ Chacun doit pouvoir expliquer **n'importe quelle partie** en soutenance : lisez 
 - [x] M3 fiches ouvertes comme un acheteur, défilement de la galerie, fenêtre et échelle fixes, capture du bloc
 - [x] M3 table `captures(annonce, chemin, sha256, date, url, navigateur)`, photos complétées
 - [x] M3 connexion espace partenaire + API interne rejouée avec un client HTTP, stats en base
-- [ ] M4 asyncio + httpx2 via M1 ; reprise ; If-None-Match ; contrôle type/taille ; écriture par blocs
-- [ ] M4 SHA-256 + empreinte perceptuelle ; EXIF (appareil, date, GPS) en base
-- [ ] M4 Commons : 3 catégories, continuation, miniatures <= 800 px, licences autorisées, crédit généré
+- [x] M4 asyncio + httpx2 via M1 ; reprise ; If-None-Match ; contrôle type/taille ; écriture par blocs
+- [x] M4 SHA-256 + empreinte perceptuelle ; EXIF (appareil, date, GPS) en base
+- [x] M4 Commons : 3 catégories, continuation, miniatures <= 800 px, licences autorisées, crédit généré
 - [ ] M5 Tesseract, table `verifications(annonce, prix_saisi, prix_lu, ecart, statut)`
 - [ ] M5 suspects : prix différent ; photo presque identique (empreinte perceptuelle)
 - [ ] M5 `reference.csv` (30 annonces au moins) + taux de prix correctement lus
@@ -39,8 +40,8 @@ Chacun doit pouvoir expliquer **n'importe quelle partie** en soutenance : lisez 
 - [ ] Matrice de confusion suspecte / conforme, précision, rappel
 
 ### Volet cybersécurité
-- [ ] Liste des photos GPS (annonce, partenaire, latitude, longitude, appareil)
-- [ ] Script de retrait des métadonnées + test « aucun EXIF après traitement »
+- [x] Liste des photos GPS (annonce, partenaire, latitude, longitude, appareil), générée depuis SQLite
+- [x] Script de retrait des métadonnées + test « aucun EXIF après traitement » (repris par Dorian)
 - [x] Robot du 14 novembre : IP, UA, nb de requêtes, débit max/min, part d'images, adresses interdites demandées
 - [x] Script de détection : ce robot et aucun humain
 

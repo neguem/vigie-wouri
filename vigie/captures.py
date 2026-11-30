@@ -152,11 +152,11 @@ async def executer(ctx) -> dict:
            ORDER BY a.annonce"""
     )
     if not annonces:
-        return {"annonces": 0, "captures": 0, "photos": 0, "jetons": 0, "refusees": 0}
+        return {"annonces": 0, "captures": 0, "photos": 0, "refusees": 0}
 
     ctx.cfg.dossier_captures.mkdir(parents=True, exist_ok=True)
     jour = aujourdhui()
-    captures = photos_total = jetons_total = refusees = 0
+    captures = photos_total = refusees = 0
 
     async with ctx.collecteur() as collecteur:
         async with async_playwright() as playwright:
@@ -210,15 +210,6 @@ async def executer(ctx) -> dict:
                     _enregistrer_photos(ctx.base, identifiant, images)
                     photos_total += len(images)
 
-                    jetons = await article.locator("canvas.controle-visuel[data-v]").evaluate_all(
-                        "elements => elements.map(element => element.getAttribute('data-v')).filter(Boolean)"
-                    )
-                    chemin_url = urlsplit(url).path or "/"
-                    for index, jeton in enumerate(jetons):
-                        chemin = chemin_url if index == 0 else f"{chemin_url}#controle-{index + 1}"
-                        ctx.base.controle(chemin, jeton, "playwright", jour=jour)
-                    jetons_total += len(jetons)
-
                     chemin_capture = _chemin_capture(ctx.cfg.dossier_captures, identifiant, jour)
                     capture = await article.screenshot(
                         path=str(chemin_capture),
@@ -242,6 +233,5 @@ async def executer(ctx) -> dict:
         "annonces": len(annonces),
         "captures": captures,
         "photos": photos_total,
-        "jetons": jetons_total,
         "refusees": refusees,
     }

@@ -155,12 +155,12 @@ def test_executer_capture_le_bloc_et_enregistre_le_jeton(tmp_path):
 
     bilan = asyncio.run(executer(ctx))
 
-    assert bilan == {"annonces": 1, "captures": 1, "photos": 0, "jetons": 1, "refusees": 0}
+    assert bilan == {"annonces": 1, "captures": 1, "photos": 0, "refusees": 0}
     capture = base.lignes("SELECT * FROM captures WHERE annonce = 'A1'")[0]
     capture_path = tmp_path / "captures" / f"A1_{capture['date']}.png"
     assert capture_path.is_file()
     assert capture["sha256"] == hashlib.sha256(capture_path.read_bytes()).hexdigest()
     assert capture["url"] == url and capture["navigateur"].startswith("Chromium ")
-    assert base.lignes("SELECT * FROM controles WHERE source = 'playwright'")[0]["jeton"] == "jeton-visuel"
+    assert base.lignes("SELECT * FROM controles WHERE source = 'playwright'") == []
     assert [request.url.path for request in requetes] == ["/robots.txt", "/annonce/a1"]
     assert all(request.headers["user-agent"] == cfg.ua_wouri for request in requetes)

@@ -1,74 +1,130 @@
-# Résultats : mesures et tableaux demandés
+# Résultats du projet
 
-Chaque responsable complète sa section avec les chiffres de la dernière exécution complète.
+Ce document distingue les mesures obtenues des essais partiels et des résultats
+qui restent à produire. Les données issues de G00 (mode d'entraînement) ne sont
+pas présentées comme des résultats G011.
 
-## Mission 1 : collecte responsable (Chef)
-- Requêtes par source, réponses 429 / 503, durée moyenne (table `requetes`) :
+## Mission 1 — Collecte responsable
 
-## Mission 2 : Scrapy (Chef)
-- Essai du 29/11/2026, mode entraînement G00 (à refaire avec le code du groupe) : 146 annonces, 0 rejet,
-  9 partenaires, 492 photos (400, 800 et 1200 px), 169 jetons ; 170 requêtes en 169 s (Crawl-delay 1 s) ;
-  seconde exécution le même jour : aucun doublon.
+Les requêtes effectuées par les modules passent par `vigie/collecte.py` : respect
+du `robots.txt`, délais, concurrence limitée, reprise sur erreurs temporaires et
+journalisation dans la table `requetes`.
 
-## Mission 3 : captures (Dorian)
-- 159 captures (1280 × 900 px, facteur d'échelle 1). L'attribut chiffré `data-v` n'est pas enregistré
-  comme jeton ; le contrôle visible est réservé à la lecture OCR.
-- API espace partenaire G11 rejouée via le collecteur M1 le 30/11/2026 : 159 annonces,
-  73 950 vues, 9 245 clics, 1 464 ajouts au panier et 733 ventes. Statistiques enregistrées
-  par annonce dans `stats_partenaire`, avec mise à jour sans doublon le même jour.
+**Mesures d'une exécution complète :** à compléter depuis la base après exécution
+de toute la chaîne (requêtes par source, réponses 429/503 et durées).
 
-## Mission 4 : téléchargements et Commons (Daryl)
-- Images téléchargées / refusées / inchangées (304), images Commons retenues par licence :
+## Mission 2 — Collecte Scrapy
 
-## Mission 5 : lecture des captures (Lux_ou)
-- Annonces suspectes (prix, photo), taux de prix correctement lus sur `reference.csv` :
+- Essai du 29/11/2026 en mode entraînement **G00** : 146 annonces, 9 partenaires,
+  492 photos et 169 jetons de contrôle ; 170 requêtes en 169 secondes
+  (délai de crawl : 1 seconde).
+- La seconde exécution du même jour n'a pas créé de doublons.
+- Ces chiffres décrivent l'essai G00 et ne sont pas des résultats G011.
 
-## Volet IA (Lux_ou)
-| Prétraitement | Prix correctement lus | Taux |
-|---|---|---|
-| Aucun | | |
-| Recadrage sur le bandeau | | |
-| Agrandissement | | |
-| Binarisation | | |
+## Mission 3 — Captures et espace partenaire
 
-Matrice de confusion (suspecte / conforme), précision, rappel :
+- 159 captures réalisées en 1280 × 900 pixels, à l'échelle 1.
+- Le jeton chiffré `data-v` n'est pas enregistré comme jeton de contrôle ; le
+  contrôle visible est destiné à la lecture OCR.
+- Le 30/11/2026, l'API de l'espace partenaire **G11** a été rejouée par le
+  collecteur M1 : 159 annonces, 73 950 vues, 9 245 clics, 1 464 ajouts au panier
+  et 733 ventes. Les statistiques sont enregistrées par annonce dans
+  `stats_partenaire`, sans doublon le même jour.
+- Attention : ces statistiques portent sur **G11**, pas sur G011 ; ne pas les
+  présenter comme des résultats du groupe G011.
+
+## Mission 4 — Téléchargements et Wikimedia Commons
+
+L'implémentation M4, initialement attribuée à Daryl, a été reprise par Dorian.
+Elle couvre le téléchargement par blocs, les ETag/304, le contrôle du type et de
+la taille, les empreintes SHA-256/pHash, l'extraction EXIF/GPS et les images
+Commons avec licence et crédit.
+
+**Exécution M4 sur la base G011 :**
+
+- Photos Wouri : 963 téléchargées, 0 refusée, 0 réponse 304 et 42 photos avec
+  une latitude et une longitude EXIF.
+- C'est la première exécution complète du téléchargeur ; le nombre de 304 et le
+  volume économisé lors d'une seconde exécution réelle restent à mesurer.
+- Le bilan Commons sera ajouté après l'exécution de cette étape.
+
+## Mission 5 — Lecture OCR
+
+Essai OCR rapporté sur G011 : 151 captures traitées, 142 classées conformes,
+9 suspectes, 24 bandeaux détectés et 0 capture illisible.
+
+Ces classifications ne constituent pas encore une mesure de justesse : le taux
+de prix correctement lus doit être calculé après comparaison avec des prix
+manuellement vérifiés dans `reference.csv`. L'échantillon disponible comporte
+40 annonces, dont 23 avec bandeau.
+
+## Volet IA — Prétraitements et évaluation
+
+Les taux par prétraitement, la matrice de confusion, la précision et le rappel
+ne sont pas encore mesurés. Ils ne sont pas renseignés ici faute de résultats
+validés.
 
 ## Volet cybersécurité
-### Photos avec position GPS (Daryl)
-| Annonce | Partenaire | Latitude | Longitude | Appareil |
-|---|---|---|---|---|
 
-### Robot du 14 novembre (Dorian)
-| Adresse IP | User-Agent | Requêtes | Débit max / min | Part d'images | Adresses interdites demandées |
-|---|---|---|---|---|---|
-| 102.244.111.37 | Chrome 141 (Windows) | 1 290 | 228 (à 14:35) | 87 % (1 117) | 169 adresses (169 requêtes) |
+### Photos contenant une position GPS
 
-- Période : 14:30:25–14:36:13 ; 45 réponses 429 ; robots.txt non lu par le robot.
-- Détection : 1 adresse signalée sur 73, le robot ci-dessus. L'humain le plus rapide (106 requêtes/min)
-  et bingbot ne sont pas signalés.
+Le relevé G011 est produit à partir des champs EXIF/GPS enregistrés par M4 :
+42 photos ont une position complète. Afficher le tableau détaillé avec :
+
+```powershell
+python -m cyber.photos_gps
+```
+
+La commande affiche l'annonce, le partenaire, la latitude, la longitude et
+l'appareil. Le rapport HTML affiche aussi la photo. Les coordonnées précises ne
+sont pas recopiées dans ce Markdown versionné ; le tableau reste consultable dans
+la sortie de commande et le rapport local.
+
+### Analyse du journal du 14 novembre
+
+Le journal contient 3 628 requêtes provenant de 73 adresses IP, sans ligne
+illisible. Le profil ayant émis le plus de requêtes est :
+
+| Adresse IP | User-Agent | Requêtes | Maximum par minute | Requêtes d'images | Adresses interdites demandées |
+|---|---|---:|---:|---:|---:|
+| `102.244.111.37` | `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36` | 1 290 | 228 (à 14:35) | 1 117 (87 %) | 169 adresses (169 requêtes) |
+
+- Période observée : 14:30:25–14:36:13 ; 45 réponses HTTP 429.
+- Ce profil n'a demandé `robots.txt` aucune fois et n'a chargé aucune ressource
+  `/static/`.
+- Le script `cyber.detection`, testé sur le journal, signale exactement 1
+  adresse sur 73 : ce robot. L'humain le plus rapide (106 requêtes/minute) et
+  le robot d'indexation bingbot ne sont pas signalés.
+- Reproduire l'analyse avec `python -m cyber.robot_14_novembre` et la détection
+  avec `python -m cyber.detection`.
 
 ## Volet ASI
-### Exécution complète (Dorian)
-| Étape | Durée (s) | Fichiers produits | Taille |
-|---|---|---|---|
 
-- Mesures vérifiées sur l'exécution ciblée `espace_partenaire` uniquement : 3,8 s. Inventaire local :
-  159 captures (32,9 Mo), 2 journaux (215,5 Ko), base SQLite (588 Ko), aucune image téléchargée ni rapport.
-  Ce relevé n'est pas une exécution complète.
+### Mesures d'exécution
 
-### Seconde exécution (Dorian)
-- 304 et volume économisé non mesurés sur une seconde exécution complète : le téléchargeur M4 de Daryl
-  est encore à implémenter. L'exécution ciblée M3 avait 0 réponse 304, ce qui ne constitue pas cette mesure.
+Aucune exécution complète de la chaîne n'a encore fourni les durées, les tailles
+et les fichiers produits pour toutes les étapes.
 
-### Exploitation (Chef)
-- Fichiers prêts (asi/INSTALLATION.md) : timers systemd vigie / sauvegarde / purge, alerte OnFailure,
-  logrotate, cron en alternative. Testés sous Windows : purge (simulation), message d'alerte, rapport.
-  À faire sous WSL : installation, restauration testée le ..., alerte testée le ...
+Le relevé partiel de l'exécution ciblée `espace_partenaire` est de 3,8 secondes.
+L'inventaire associé comptait 159 captures (32,9 Mo), 2 journaux (215,5 Ko) et
+une base SQLite (588 Ko). Il ne contenait alors ni images téléchargées ni rapport ;
+ce relevé partiel ne doit pas être présenté comme une exécution complète.
 
-## Partie optionnelle : modèle de vision local (Lux_ou)
-| Méthode | Prix correctement lus | Temps moyen / capture |
-|---|---|---|
-| OCR (meilleur prétraitement) | | |
-| Modèle (nom, taille, version) | | |
+### Seconde exécution et réponses 304
 
-Machine utilisée ; annonces avec texte piégé :
+La première exécution M4 a téléchargé les 963 photos ; aucune réponse 304 n'était
+attendue lors de ce premier passage. La seconde exécution complète et le volume
+économisé restent à mesurer.
+
+### Exploitation
+
+Les procédures de timers systemd, sauvegarde, purge, alerte et rotation des
+journaux sont décrites dans `asi/INSTALLATION.md`. Sous Windows, les tests de
+purge en simulation, de message d'alerte et de rapport ont été effectués.
+L'installation, le test de restauration et le test d'alerte sous WSL restent
+à réaliser.
+
+## Partie optionnelle — Vision locale
+
+La comparaison OCR/modèle, les temps d'exécution, le modèle utilisé, les images
+piégées et les résultats de sécurité ne sont pas encore renseignés.

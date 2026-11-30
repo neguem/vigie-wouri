@@ -12,6 +12,8 @@ import shutil
 import time
 from pathlib import Path
 
+from cyber.photos_gps import lister_photos_gps
+
 from .base import aujourdhui
 
 log = logging.getLogger("vigie.rapport")
@@ -78,7 +80,7 @@ def construire(ctx) -> str:
         "Captures": n("SELECT COUNT(*) n FROM captures WHERE date LIKE ?", jour + "%"),
         "Annonces vérifiées": n("SELECT COUNT(*) n FROM verifications WHERE date LIKE ?", jour + "%"),
         "Annonces signalées": n("SELECT COUNT(DISTINCT annonce) n FROM suspects WHERE date LIKE ?", jour + "%"),
-        "Photos avec GPS": n("SELECT COUNT(*) n FROM photos WHERE gps_lat IS NOT NULL"),
+        "Photos avec GPS": n("SELECT COUNT(*) n FROM photos WHERE gps_lat IS NOT NULL AND gps_lon IS NOT NULL"),
         "Images Commons retenues": n("SELECT COUNT(*) n FROM commons"),
     }
 
@@ -98,17 +100,9 @@ def construire(ctx) -> str:
         e(s["detail"]), e(s["prix_saisi"]), e(s["prix_lu"]), e(s["ecart"]),
         img.balise(s["capture"], f"capture {s['annonce']}")] for s in suspects]
 
-    gps = b.lignes("""
-        SELECT p.annonce, COALESCE(a.partenaire, pa.nom) AS partenaire, p.gps_lat, p.gps_lon, p.exif_appareil,
-               p.url, p.fichier
-        FROM photos p
-        LEFT JOIN annonces a ON a.annonce = p.annonce
-             AND a.collecte_le = (SELECT MAX(collecte_le) FROM annonces WHERE annonce = p.annonce)
-        LEFT JOIN partenaires pa ON pa.partenaire = p.annonce
-             AND pa.collecte_le = (SELECT MAX(collecte_le) FROM partenaires WHERE partenaire = p.annonce)
-        WHERE p.gps_lat IS NOT NULL ORDER BY p.annonce""")
+    gps = lister_photos_gps(b)
     lignes_gps = [[e(g["annonce"]), e(g["partenaire"]), f'{g["gps_lat"]:.5f}', f'{g["gps_lon"]:.5f}',
-                   e(g["exif_appareil"]), img.balise(g["fichier"], g["url"])] for g in gps]
+                   e(g["appareil"]), img.balise(g["fichier"], g["url"])] for g in gps]
 
     commons = b.lignes("SELECT * FROM commons ORDER BY ville, titre")
     lignes_commons = [[e(c["ville"]), img.balise(c["fichier"], c["titre"]),

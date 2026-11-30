@@ -28,7 +28,7 @@ python -m vigie --reset          # repartir d'une base vide (soutenance)
 python -m vigie --seulement ocr rapport
 python -m pytest                 # tests, SANS le site (pages et images enregistrées dans tests/fixtures)
 ```
-Une étape pas encore codée affiche « A_FAIRE » ; une étape en échec est journalisée sans bloquer les suivantes.
+Une étape en échec est journalisée sans bloquer les suivantes.
 
 ## Organisation
 | Dossier / fichier | Contenu | Responsable |
@@ -36,12 +36,12 @@ Une étape pas encore codée affiche « A_FAIRE » ; une étape en échec est jo
 | `vigie/collecte.py`, `config.py`, `base.py`, `__main__.py` | M1 collecte responsable, base SQLite, commande unique (M6) | Chef |
 | `scrapy_vigie/`, `vigie/annonces.py`, `vigie/modeles.py` | M2 Scrapy | Chef |
 | `vigie/captures.py`, `vigie/espace_partenaire.py` | M3 Playwright, API interne | Dorian |
-| `vigie/telechargement.py`, `vigie/commons.py` | M4 téléchargeur asynchrone, Commons | Daryl |
+| `vigie/telechargement.py`, `vigie/commons.py` | M4 téléchargeur asynchrone, Commons (reprise par Dorian) | Daryl / Dorian |
 | `vigie/ocr.py`, `vigie/similarite.py` | M5 lecture des captures | Lux_ou |
 | `vigie/rapport.py` | M6 rapport | Chef |
 | `ia/` | Volet IA (+ partie optionnelle vision) | Lux_ou |
 | `cyber/robot_14_novembre.py`, `cyber/detection.py` | Volet cyber : robot | Dorian |
-| `cyber/photos_gps.py`, `cyber/retirer_metadonnees.py` | Volet cyber : images à risque | Daryl |
+| `cyber/photos_gps.py`, `cyber/retirer_metadonnees.py` | Volet cyber : images à risque (reprise par Dorian) | Daryl / Dorian |
 | `asi/mesures.py`, `asi/miniatures.py` | Volet ASI : mesures, miniatures | Dorian |
 | `asi/purge.py`, `asi/alerte.py`, `asi/systemd/`, `asi/logrotate.conf`, `asi/sauvegarde.sh` | Volet ASI : exploitation | Chef |
 

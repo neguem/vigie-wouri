@@ -40,7 +40,7 @@ Le 30/11/2026, Dorian a repris l'implémentation M4 et le volet confidentialité
 - [ ] Matrice de confusion suspecte / conforme, précision, rappel
 
 ### Volet cybersécurité
-- [ ] Liste des photos GPS (annonce, partenaire, latitude, longitude, appareil)
+- [x] Liste des photos GPS (annonce, partenaire, latitude, longitude, appareil), générée depuis SQLite
 - [x] Script de retrait des métadonnées + test « aucun EXIF après traitement » (repris par Dorian)
 - [x] Robot du 14 novembre : IP, UA, nb de requêtes, débit max/min, part d'images, adresses interdites demandées
 - [x] Script de détection : ce robot et aucun humain

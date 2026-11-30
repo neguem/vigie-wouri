@@ -46,7 +46,9 @@ Commons avec licence et crédit.
   une latitude et une longitude EXIF.
 - C'est la première exécution complète du téléchargeur ; le nombre de 304 et le
   volume économisé lors d'une seconde exécution réelle restent à mesurer.
-- Le bilan Commons sera ajouté après l'exécution de cette étape.
+- Commons : 416 images retenues dans la base au moment de l'arrêt de la collecte.
+  Ce relevé est partiel ; la reprise est possible en relançant
+  `python -m vigie --seulement commons`.
 
 ## Mission 5 — Lecture OCR
 
@@ -58,11 +60,26 @@ de prix correctement lus doit être calculé après comparaison avec des prix
 manuellement vérifiés dans `reference.csv`. L'échantillon disponible comporte
 40 annonces, dont 23 avec bandeau.
 
-## Volet IA — Prétraitements et évaluation
+## Volet IA — travail de Lumière
 
-Les taux par prétraitement, la matrice de confusion, la précision et le rappel
-ne sont pas encore mesurés. Ils ne sont pas renseignés ici faute de résultats
-validés.
+Le code compare cinq prétraitements avant OCR : `aucun`, `recadrage`,
+`agrandissement`, `binarisation` et `combine`. Le meilleur résultat doit être
+enregistré dans `ia/meilleur_pretraitement.json`, puis réutilisé par
+`vigie/ocr.py` (à défaut, celui-ci utilise `combine`).
+
+L'essai OCR G011 rapporté ci-dessus porte sur 151 captures : 142 classées
+conformes, 9 suspectes, 24 bandeaux détectés et 0 capture illisible. Ces
+comptages décrivent la sortie du traitement ; ils ne constituent pas, à eux
+seuls, un taux de prix correctement lus.
+
+**Résultats comparatifs à reporter depuis l'évaluation de Lumière :** les taux
+des cinq prétraitements, le meilleur prétraitement retenu, la matrice de
+confusion, la précision et le rappel. Ces valeurs ne figurent pas dans la copie
+actuelle de `resultats.md` ni dans un fichier de résultats sauvegardé ; elles
+ne sont donc pas inventées ici.
+
+Fichiers à présenter : `ia/pretraitements.py`, `ia/evaluation.py`,
+`ia/echantillon.py`, `vigie/ocr.py` et `tests/test_lux_ocr_ia.py`.
 
 ## Volet cybersécurité
 

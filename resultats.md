@@ -55,10 +55,14 @@ Commons avec licence et crédit.
 Essai OCR rapporté sur G011 : 151 captures traitées, 142 classées conformes,
 9 suspectes, 24 bandeaux détectés et 0 capture illisible.
 
-Ces classifications ne constituent pas encore une mesure de justesse : le taux
-de prix correctement lus doit être calculé après comparaison avec des prix
-manuellement vérifiés dans `reference.csv`. L'échantillon disponible comporte
-40 annonces, dont 23 avec bandeau.
+Ces classifications ne constituent pas à elles seules une mesure de justesse :
+le taux de prix correctement lus doit être calculé après comparaison avec les
+prix vérifiés manuellement dans `reference.csv`.
+
+Le journal de Lumière indique qu'un échantillon initial de 40 annonces avait
+été préparé, dont 23 avec bandeau. **La version actuelle de `reference.csv`
+contient 30 lignes** ; 29 prix contiennent des chiffres et une ligne doit être
+corrigée avant l'évaluation automatique.
 
 ## Volet IA — travail de Lumière
 
@@ -77,6 +81,11 @@ des cinq prétraitements, le meilleur prétraitement retenu, la matrice de
 confusion, la précision et le rappel. Ces valeurs ne figurent pas dans la copie
 actuelle de `resultats.md` ni dans un fichier de résultats sauvegardé ; elles
 ne sont donc pas inventées ici.
+
+Dans l'environnement de cette branche, la reproduction est bloquée : Tesseract
+n'est pas installé, la table `verifications` locale est vide et
+`ia/meilleur_pretraitement.json` n'est pas présent. Le calcul de
+`ia.evaluation` échoue également sur la ligne de référence sans chiffre.
 
 Fichiers à présenter : `ia/pretraitements.py`, `ia/evaluation.py`,
 `ia/echantillon.py`, `vigie/ocr.py` et `tests/test_lux_ocr_ia.py`.

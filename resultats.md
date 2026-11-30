@@ -21,17 +21,49 @@ Chaque responsable complète sa section avec les chiffres de la dernière exécu
 - Images téléchargées / refusées / inchangées (304), images Commons retenues par licence :
 
 ## Mission 5 : lecture des captures (Lux_ou)
-- Annonces suspectes (prix, photo), taux de prix correctement lus sur `reference.csv` :
+## Mission 5 et volet IA (Lux_ou)
 
-## Volet IA (Lux_ou)
+Données : groupe G011, 151 annonces, 151 captures lues. Relevé manuel : 40 annonces (reference.csv, 10 par membre).
+
+### Lecture des prix par l'OCR (Tesseract)
+
 | Prétraitement | Prix correctement lus | Taux |
 |---|---|---|
-| Aucun | | |
-| Recadrage sur le bandeau | | |
-| Agrandissement | | |
-| Binarisation | | |
+| aucun | 31 / 40 | 78 % |
+| recadrage | 33 / 40 | 82 % |
+| agrandissement | 33 / 40 | 82 % |
+| binarisation | 31 / 40 | 78 % |
+| combine | 34 / 40 | 85 % |
 
-Matrice de confusion (suspecte / conforme), précision, rappel :
+Prétraitement retenu par la Vigie : combine (recadrage sur le bandeau, agrandissement, binarisation, vote sur plusieurs variantes).
+Taux de prix correctement lus par l'OCR : 34 / 40 (85 %).
+
+### Détection des annonces suspectes (prix lu différent du prix saisi)
+
+| | Prédite suspecte | Prédite conforme |
+|---|---|---|
+| Vraiment suspecte | 5 (VP) | 0 (FN) |
+| Vraiment conforme | 4 (FP) | 31 (VN) |
+
+Précision : 56 % (5 / 9). Rappel : 100 % (5 / 5).
+
+### Lecture des résultats
+
+- Aucune vraie annonce suspecte n'a été manquée (rappel de 100 %).
+- Quatre annonces conformes ont été signalées à tort : l'OCR a mal lu leur prix, ce qui fait baisser la précision.
+- L'échantillon est de 40 annonces : l'écart entre prétraitements (1 à 3 prix) est indicatif et non démontré.
+
+### Annonces suspectes sur l'ensemble de G011
+
+151 captures lues : 142 conformes, 9 suspectes, 24 bandeaux, 0 illisible.
+
+### Photos presque identiques
+
+Non mesurées : 0 photo comparée tant que le téléchargeur M4 (empreintes perceptuelles) n'est pas dans main. Le seuil de 6 bits sur 64 reste à justifier avec M4.
+
+### Partie optionnelle (modèle de vision local)
+
+Non réalisée.
 
 ## Volet cybersécurité
 ### Photos avec position GPS (Daryl)

@@ -38,18 +38,24 @@ def enregistrer_stats(base, donnees: dict, jour: str) -> int:
     return len(donnees.get("annonces", []))
 
 
-async def executer(ctx) -> dict:
-    cfg = ctx.cfg
+async def se_connecter(c, cfg):
+    """Connexion à l'espace partenaire avec le client `c` (cookies de session conservés par c).
+    Réutilisée pour télécharger les journaux (cyber/journaux.py)."""
     if not cfg.mot_de_passe:
         raise RuntimeError("WOURI_MOT_DE_PASSE absent du fichier .env (voir le LISEZMOI du site)")
+    r = await c.get("wouri", f"{cfg.url_wouri}/espace/connexion")
+    csrf = lire_csrf(r.text)
+    r = await c.post("wouri", f"{cfg.url_wouri}/espace/connexion",
+                     data={"csrf": csrf, "identifiant": cfg.identifiant, "mot_de_passe": cfg.mot_de_passe})
+    if "/espace/connexion" in str(r.url):
+        raise RuntimeError("connexion refusée : vérifier identifiant et mot de passe dans .env")
+
+
+async def executer(ctx) -> dict:
+    cfg = ctx.cfg
     base_url = cfg.url_wouri
     async with ctx.collecteur() as c:
-        r = await c.get("wouri", f"{base_url}/espace/connexion")
-        csrf = lire_csrf(r.text)
-        r = await c.post("wouri", f"{base_url}/espace/connexion",
-                         data={"csrf": csrf, "identifiant": cfg.identifiant, "mot_de_passe": cfg.mot_de_passe})
-        if "/espace/connexion" in str(r.url):
-            raise RuntimeError("connexion refusée : vérifier identifiant et mot de passe dans .env")
+        await se_connecter(c, cfg)
         r = await c.get("wouri", f"{base_url}/espace/api/statistiques",
                         headers={"X-Requested-With": "fetch", "Accept": "application/json"})
         r.raise_for_status()

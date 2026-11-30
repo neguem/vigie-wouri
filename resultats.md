@@ -60,9 +60,10 @@ le taux de prix correctement lus doit être calculé après comparaison avec les
 prix vérifiés manuellement dans `reference.csv`.
 
 Le journal de Lumière indique qu'un échantillon initial de 40 annonces avait
-été préparé, dont 23 avec bandeau. **La version actuelle de `reference.csv`
-contient 30 lignes** ; 29 prix contiennent des chiffres et une ligne doit être
-corrigée avant l'évaluation automatique.
+été préparé, dont 23 avec bandeau. La version actuelle de `reference.csv`
+contient 30 lignes. Une ligne était décalée (le nom du releveur occupait la
+colonne du prix) ; elle a été remise au bon format, ce qui donne 30 prix
+numériques pour l'évaluation.
 
 ## Volet IA — travail de Lumière
 
@@ -82,10 +83,14 @@ confusion, la précision et le rappel. Ces valeurs ne figurent pas dans la copie
 actuelle de `resultats.md` ni dans un fichier de résultats sauvegardé ; elles
 ne sont donc pas inventées ici.
 
-Dans l'environnement de cette branche, la reproduction est bloquée : Tesseract
+Dans l'environnement de cette branche, les taux restent à récupérer : Tesseract
 n'est pas installé, la table `verifications` locale est vide et
-`ia/meilleur_pretraitement.json` n'est pas présent. Le calcul de
-`ia.evaluation` échoue également sur la ligne de référence sans chiffre.
+`ia/meilleur_pretraitement.json` n'est pas présent. Les commandes de Lumière
+échouaient auparavant sur la ligne décalée, qui a depuis été corrigée.
+Après cette correction, `python -m ia.evaluation` s'exécute, mais renvoie 0/0
+pour l'OCR et une matrice de 0 VP, 30 FN, 0 FP, 0 VN : la base locale ne contient
+aucune vérification ni prédiction. **Ce résultat technique n'est pas la
+performance du travail de Lumière et ne doit pas être présenté comme tel.**
 
 Fichiers à présenter : `ia/pretraitements.py`, `ia/evaluation.py`,
 `ia/echantillon.py`, `vigie/ocr.py` et `tests/test_lux_ocr_ia.py`.

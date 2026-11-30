@@ -11,7 +11,11 @@ Chaque responsable complète sa section avec les chiffres de la dernière exécu
   seconde exécution le même jour : aucun doublon.
 
 ## Mission 3 : captures (Dorian)
-- Captures réalisées, fenêtre et facteur d'échelle, statistiques de l'espace partenaire :
+- 159 captures (1280 × 900 px, facteur d'échelle 1). L'attribut chiffré `data-v` n'est pas enregistré
+  comme jeton ; le contrôle visible est réservé à la lecture OCR.
+- API espace partenaire G11 rejouée via le collecteur M1 le 30/11/2026 : 159 annonces,
+  73 950 vues, 9 245 clics, 1 464 ajouts au panier et 733 ventes. Statistiques enregistrées
+  par annonce dans `stats_partenaire`, avec mise à jour sans doublon le même jour.
 
 ## Mission 4 : téléchargements et Commons (Daryl)
 - Images téléchargées / refusées / inchangées (304), images Commons retenues par licence :
@@ -37,16 +41,24 @@ Matrice de confusion (suspecte / conforme), précision, rappel :
 ### Robot du 14 novembre (Dorian)
 | Adresse IP | User-Agent | Requêtes | Débit max / min | Part d'images | Adresses interdites demandées |
 |---|---|---|---|---|---|
+| 102.244.111.37 | Chrome 141 (Windows) | 1 290 | 228 (à 14:35) | 87 % (1 117) | 169 adresses (169 requêtes) |
 
-Résultat du script de détection (robot signalé, humains signalés) :
+- Période : 14:30:25–14:36:13 ; 45 réponses 429 ; robots.txt non lu par le robot.
+- Détection : 1 adresse signalée sur 73, le robot ci-dessus. L'humain le plus rapide (106 requêtes/min)
+  et bingbot ne sont pas signalés.
 
 ## Volet ASI
 ### Exécution complète (Dorian)
 | Étape | Durée (s) | Fichiers produits | Taille |
 |---|---|---|---|
 
+- Mesures vérifiées sur l'exécution ciblée `espace_partenaire` uniquement : 3,8 s. Inventaire local :
+  159 captures (32,9 Mo), 2 journaux (215,5 Ko), base SQLite (588 Ko), aucune image téléchargée ni rapport.
+  Ce relevé n'est pas une exécution complète.
+
 ### Seconde exécution (Dorian)
-- Réponses 304 : ; volume économisé :
+- 304 et volume économisé non mesurés sur une seconde exécution complète : le téléchargeur M4 de Daryl
+  est encore à implémenter. L'exécution ciblée M3 avait 0 réponse 304, ce qui ne constitue pas cette mesure.
 
 ### Exploitation (Chef)
 - Fichiers prêts (asi/INSTALLATION.md) : timers systemd vigie / sauvegarde / purge, alerte OnFailure,

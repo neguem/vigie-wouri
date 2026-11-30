@@ -21,9 +21,9 @@ Chacun doit pouvoir expliquer **n'importe quelle partie** en soutenance : lisez 
 - [x] M1 tests : adresse interdite jamais demandée ; 429 retarde la requête suivante
 - [x] M2 Scrapy : pagination, fiches, pages partenaires, Pydantic + rejets, pipelines SQLite + date
 - [x] M2 table `photos(annonce, url, largeur)` (toutes les tailles du srcset), table `controles(chemin, jeton, jour, source)`
-- [ ] M3 fiches ouvertes comme un acheteur, défilement de la galerie, fenêtre et échelle fixes, capture du bloc
-- [ ] M3 table `captures(annonce, chemin, sha256, date, url, navigateur)`, photos complétées
-- [ ] M3 connexion espace partenaire + API interne rejouée avec un client HTTP, stats en base
+- [x] M3 fiches ouvertes comme un acheteur, défilement de la galerie, fenêtre et échelle fixes, capture du bloc
+- [x] M3 table `captures(annonce, chemin, sha256, date, url, navigateur)`, photos complétées
+- [x] M3 connexion espace partenaire + API interne rejouée avec un client HTTP, stats en base
 - [ ] M4 asyncio + httpx2 via M1 ; reprise ; If-None-Match ; contrôle type/taille ; écriture par blocs
 - [ ] M4 SHA-256 + empreinte perceptuelle ; EXIF (appareil, date, GPS) en base
 - [ ] M4 Commons : 3 catégories, continuation, miniatures <= 800 px, licences autorisées, crédit généré
@@ -41,13 +41,13 @@ Chacun doit pouvoir expliquer **n'importe quelle partie** en soutenance : lisez 
 ### Volet cybersécurité
 - [ ] Liste des photos GPS (annonce, partenaire, latitude, longitude, appareil)
 - [ ] Script de retrait des métadonnées + test « aucun EXIF après traitement »
-- [ ] Robot du 14 novembre : IP, UA, nb de requêtes, débit max/min, part d'images, adresses interdites demandées
-- [ ] Script de détection : ce robot et aucun humain
+- [x] Robot du 14 novembre : IP, UA, nb de requêtes, débit max/min, part d'images, adresses interdites demandées
+- [x] Script de détection : ce robot et aucun humain
 
 ### Volet ASI
 - [ ] Nombre et taille des fichiers, durée de chaque étape
 - [ ] 2e exécution : nombre de 304 et volume économisé
-- [ ] Miniatures pour le rapport (Dorian)
+- [x] Miniatures pour le rapport (Dorian)
 - [x] Script de purge (captures > 30 jours, annonces retirées)
 - [x] Exécution planifiée, rotation des journaux, sauvegarde quotidienne, alerte en cas d'échec
 
